@@ -1,99 +1,90 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl" data-type="software">
+<html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>تماس با ما | گروه توسعه آریا</title>
-<meta name="description" content="برای خدمات هوش مصنوعی به کسب‌وکارها با گروه توسعه آریا در تماس باشید؛ جلسه اول رایگان است.">
-<meta name="page-type" content="software">
-<meta name="site-kind" content="software">
-<meta property="og:type" content="website">
-<meta property="og:title" content="تماس با گروه توسعه آریا">
-<meta property="og:description" content="یک جلسه ۴۵ دقیقه‌ای، بدون هزینه؛ می‌گوییم هوش مصنوعی کجا واقعاً به دردتان می‌خورد.">
-<meta name="twitter:card" content="summary">
+<meta name="description" content="با گروه توسعه آریا تماس بگیرید و جلسه رایگان ارزیابی هوش مصنوعی برای کسب‌وکارتان رزرو کنید.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://ariadevgroup.ir/contact.html">
 <meta property="og:url" content="https://ariadevgroup.ir/contact.html">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
 <header class="nav">
   <div class="nav-inner">
-    <a class="brand" href="index.html">
-      <span class="brand-mark" aria-hidden="true">آ</span>
-      <span class="brand-name">گروه توسعه <b>آریا</b></span>
-    </a>
+    <a class="brand" href="index.html"><img class="brand-logo" src="logo.svg" alt="لوگوی آریا" width="44" height="44"><span class="brand-name"><b>گروه توسعه آریا</b>هوش مصنوعی برای کسب‌وکار</span></a>
     <button class="menu-toggle" aria-label="باز کردن منو" aria-expanded="false" aria-controls="nav-links">☰</button>
     <nav class="nav-links" id="nav-links">
-      <a href="index.html">خانه</a>
-      <a href="services.html">خدمات</a>
-      <a href="projects.html">نمونه کارها</a>
-      <a href="about.html">درباره ما</a>
-      <a href="contact.html" class="active">تماس</a>
+      <a href="index.html">خانه</a><a href="services.html">خدمات</a><a href="projects.html">نمونه کارها</a><a href="about.html">درباره ما</a><a href="contact.html" class="active">تماس</a>
     </nav>
-    <a class="btn btn-sm nav-cta" href="contact.html">درخواست مشاوره</a>
+    <a class="btn btn-sm nav-cta" href="contact.html">شروع همکاری</a>
   </div>
 </header>
-
 <main>
-
-  <!-- PAGE HEAD -->
   <section class="page-head">
-    <div class="wrap" data-enter>
-      <p class="kicker">تماس</p>
-      <h1>یک جلسه، <span class="grad">بدون هزینه</span></h1>
-      <p class="lede">مشکل یا ایده‌تان را بگویید؛ در یک جلسه ۴۵ دقیقه‌ای می‌گوییم هوش مصنوعی کجا واقعاً به دردتان می‌خورد و کجا نه.</p>
+    <div class="wrap page-head-grid">
+      <div>
+        <p class="kicker">تماس با آریا</p>
+        <h1>یک پیام بدهید؛ <span class="grad-hot">مسیر هوشمند شدن</span> را شروع کنیم</h1>
+        <p class="lede">مسئله یا ایده‌تان را بنویسید. در یک جلسه رایگان ۴۵ دقیقه‌ای، بهترین راهکار هوش مصنوعی برای کسب‌وکارتان را پیشنهاد می‌دهیم.</p>
+      </div>
+      <div class="page-head-visual" aria-hidden="true">
+        <div class="mini-orb"><div class="ring r1"></div><div class="ring r2"></div><div class="orb-core"></div></div>
+      </div>
     </div>
   </section>
 
-  <!-- FORM + INFO -->
   <section class="section">
     <div class="wrap contact-grid">
-      <form class="form" id="contact-form">
+      <form class="form reveal" id="contact-form">
         <div class="row2">
-          <label>نام<input type="text" name="name" required placeholder="نام و نام خانوادگی"></label>
-          <label>سازمان<input type="text" name="org" placeholder="نام شرکت (اختیاری)"></label>
+          <label>نام و نام خانوادگی
+            <input type="text" name="name" required placeholder="مثلاً علی محمدی">
+          </label>
+          <label>نام شرکت / سازمان
+            <input type="text" name="org" placeholder="اختیاری">
+          </label>
         </div>
-        <label>ایمیل یا شماره تماس<input type="text" name="contact" required placeholder="hello@ariadevgroup.ir"></label>
-        <label>در چه زمینه‌ای؟<textarea name="msg" rows="5" placeholder="چند جمله درباره پروژه یا مسئله‌تان"></textarea></label>
-        <button class="btn" type="submit">ارسال درخواست</button>
-        <p class="form-ok" hidden>دریافت شد. تا یک روز کاری با شما تماس می‌گیریم.</p>
+        <label>راه تماس (ایمیل یا شماره)
+          <input type="text" name="contact" required placeholder="you@example.com">
+        </label>
+        <label>پیام شما
+          <textarea name="message" rows="6" required placeholder="درباره کسب‌وکار و مسئله‌ای که می‌خواهید با هوش مصنوعی حل کنید بنویسید..."></textarea>
+        </label>
+        <button class="btn" type="submit">ارسال پیام</button>
+        <p class="form-status" aria-live="polite"></p>
       </form>
-      <aside class="contact-info">
-        <h3>چه اتفاقی بعد می‌افتد؟</h3>
+
+      <aside class="contact-info reveal">
+        <h3>بعد از ارسال چه می‌شود؟</h3>
         <ul class="steps-list">
-          <li><span class="step-num">۱</span> درخواست شما را می‌خوانیم و در یک روز کاری جواب می‌دهیم.</li>
-          <li><span class="step-num">۲</span> جلسه ۴۵ دقیقه‌ای رایگان می‌گذاریم؛ حضوری یا آنلاین.</li>
-          <li><span class="step-num">۳</span> در پایان جلسه، مسیر پیشنهادی و برآورد اولیه را می‌نویسیم.</li>
+          <li><span class="step-num">۱</span><span>پیام شما دریافت و بررسی می‌شود.</span></li>
+          <li><span class="step-num">۲</span><span>در یک روز کاری برای هماهنگی جلسه تماس می‌گیریم.</span></li>
+          <li><span class="step-num">۳</span><span>در جلسه رایگان، مسیر پیشنهادی و برآورد اولیه را دریافت می‌کنید.</span></li>
         </ul>
+
         <h3>راه‌های دیگر</h3>
-        <p class="contact-line">ایمیل: <span dir="ltr">hello@ariadevgroup.ir</span></p>
-        <p class="contact-line">تهران · خیابان ولیعصر</p>
-        <p class="contact-note">ترجیح می‌دهید ایمیلی بنویسید؟ مستقیم بفرستید؛ همان‌جا به دست ما می‌رسد.</p>
+        <p class="contact-line">ایمیل: <a href="mailto:hello@ariadevgroup.ir">hello@ariadevgroup.ir</a></p>
+        <p class="contact-line">وب‌سایت: <a href="https://ariadevgroup.ir">ariadevgroup.ir</a></p>
+        <p class="contact-note">اگر ترجیح می‌دهید مستقیم ایمیل بزنید، همان اطلاعات بالا را بفرستید تا سریع‌تر راهنمایی‌تان کنیم.</p>
+
+        <div class="card" style="margin-top:24px">
+          <span class="tag">پاسخ سریع</span>
+          <h3 style="margin-top:12px">جلسه اول رایگان است</h3>
+          <p>بدون تعهد. فقط یک گفت‌وگوی تخصصی برای پیدا کردن بهترین فرصت هوش مصنوعی در کسب‌وکار شما.</p>
+        </div>
       </aside>
     </div>
   </section>
-
 </main>
-
 <footer class="footer">
   <div class="wrap footer-grid">
-    <div>
-      <span class="brand-name">گروه توسعه <b>آریا</b></span>
-      <p>خدمات هوش مصنوعی برای کسب‌وکارها؛ از ایده تا اجرا و نگهداری.</p>
-    </div>
-    <nav class="footer-nav" aria-label="پیوندهای فوتر">
-      <a href="index.html">خانه</a>
-      <a href="services.html">خدمات</a>
-      <a href="projects.html">نمونه کارها</a>
-      <a href="about.html">درباره ما</a>
-      <a href="contact.html">تماس</a>
-    </nav>
+    <div><div class="brand" style="margin-bottom:6px"><img class="brand-logo" src="logo.svg" alt="لوگوی آریا" width="40" height="40"><span class="brand-name"><b>گروه توسعه آریا</b>AI for Business</span></div><p>ساخت سیستم‌های هوش مصنوعی برای کسب‌وکارهایی که می‌خواهند جلوتر باشند.</p></div>
+    <nav class="footer-nav" aria-label="پیوندها"><a href="index.html">خانه</a><a href="services.html">خدمات</a><a href="projects.html">نمونه کارها</a><a href="about.html">درباره ما</a><a href="contact.html">تماس</a></nav>
     <span class="footer-copy">© ۱۴۰۵ گروه توسعه آریا</span>
   </div>
 </footer>
-
 <script src="script.js"></script>
 </body>
 </html>

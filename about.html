@@ -4,30 +4,39 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>درباره ما | گروه توسعه آریا</title>
-<meta name="description" content="گروه توسعه آریا تیمی متخصص در ساخت سیستم‌های هوش مصنوعی برای کسب‌وکارها؛ از ایده تا اجرا.">
+<meta name="description" content="درباره گروه توسعه آریا: شرکت نرم افزاری که سیستم‌های هوش مصنوعی برای کلینیک‌های پوست، مو و دندان می‌سازد.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://ariadevgroup.ir/about.html">
 <meta property="og:url" content="https://ariadevgroup.ir/about.html">
+<link rel="preload" href="assets/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/Vazirmatn-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="nav">
+
+<header class="nav" id="header">
   <div class="nav-inner">
-    <a class="brand" href="index.html"><img class="brand-logo" src="logo.svg" alt="لوگوی آریا" width="44" height="44"><span class="brand-name"><b>گروه توسعه آریا</b>هوش مصنوعی برای کسب‌وکار</span></a>
+    <a class="brand" href="index.html" aria-label="صفحه اصلی گروه توسعه آریا">
+      <img class="brand-logo" src="logo.svg" alt="لوگوی آریا" width="44" height="44">
+      <span class="brand-name"><b>گروه توسعه آریا</b><span class="brand-sub">هوش مصنوعی برای کلینیک</span></span>
+    </a>
     <button class="menu-toggle" aria-label="باز کردن منو" aria-expanded="false" aria-controls="nav-links">☰</button>
     <nav class="nav-links" id="nav-links">
-      <a href="index.html">خانه</a><a href="services.html">خدمات</a><a href="projects.html">نمونه کارها</a><a href="about.html" class="active">درباره ما</a><a href="contact.html">تماس</a>
+      <a href="index.html">خانه</a><a href="services.html">خدمات</a><a href="case-studies.html">کیس‌های stuntی</a><a href="about.html" class="active">درباره ما</a><a href="contact.html">تماس</a>
     </nav>
-    <a class="btn btn-sm nav-cta" href="contact.html">شروع همکاری</a>
+    <a class="btn btn-sm nav-cta" href="contact.html">جلسه مشاوره</a>
   </div>
 </header>
+
 <main>
+
   <section class="page-head">
     <div class="wrap page-head-grid">
       <div>
-        <p class="kicker">درباره آریا</p>
-        <h1>ما آینده را فقط پیش‌بینی نمی‌کنیم؛ <span class="grad-hot">می‌سازیمش</span></h1>
-        <p class="lede">گروه توسعه آریا تیمی از مهندسان هوش مصنوعی و نرم‌افزار است که سیستم‌های واقعی برای کسب‌وکارها می‌سازد؛ سیستم‌هایی که بعد از دمو، در تولید هم زنده می‌مانند.</p>
+        <p class="kicker">درباره گروه توسعه آریا</p>
+        <h1>هوش مصنوعی، <span class="grad-hot">برای کلینیک واقعی</span></h1>
+        <p class="lede">گروه توسعه آریا یک شرکت نرم افزاری است که سیستم‌های AI را برای کلینیک‌های پوست، مو و دندان می‌سازد. هدف ما کمک به 병ی برای بهبودی سریع‌تر و شفيف‌تر است.</p>
       </div>
       <div class="page-head-visual" aria-hidden="true">
         <div class="mini-orb"><div class="ring r1"></div><div class="ring r2"></div><div class="orb-core"></div></div>
@@ -35,65 +44,108 @@
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap two-col">
-      <div class="reveal">
-        <p class="kicker">ماموریت ما</p>
-        <h2>هوش مصنوعی باید <span class="grad">سود واقعی</span> بسازد</h2>
-        <p class="big">ما باور داریم هوش مصنوعی وقتی ارزشمند است که یک مشکل واقعی کسب‌وکار را حل کند: هزینه کمتر، سرعت بیشتر، خطای کمتر، تصمیم بهتر.</p>
-        <ul class="ticks">
-          <li><b>شفافیت کامل:</b> می‌گوییم کجا AI جواب می‌دهد و کجا نه.</li>
-          <li><b>اجرای سریع:</b> نمونه اولیه کارا در چند هفته، نه چند ماه.</li>
-          <li><b>مالکیت داده:</b> داده شما متعلق به شماست و می‌تواند روی سرور خودتان بماند.</li>
-          <li><b>همراهی بلندمدت:</b> بعد از تحویل، سیستم را رها نمی‌کنیم.</li>
-        </ul>
-      </div>
-      <div class="about-panel reveal">
-        <div>
-          <span class="chip">Machine Learning</span><span class="chip">Computer Vision</span><span class="chip">NLP فارسی</span><span class="chip">MLOps</span><span class="chip">Automation</span>
+  <!-- Mission -->
+  <section class="section" id="mission">
+    <div class="wrap reveal">
+      <div class="mission-grid">
+        <div class="mission-card">
+          <div class="mission-icon">🎯</div>
+          <h3>هدف ما</h3>
+          <p>ساخت سیستم‌های AI که در کلینیک‌های پوست، مو و دندان کار می‌کنند و diseaseها را زودتر تشخیص دهند.</p>
         </div>
-        <div class="about-bar"><div class="bar-label">بینایی ماشین و پردازش تصویر</div><div class="bar-track"><span style="--w:92%"></span></div></div>
-        <div class="about-bar"><div class="bar-label">طراحی و توسعه دستیار هوشمند</div><div class="bar-track"><span style="--w:89%"></span></div></div>
-        <div class="about-bar"><div class="bar-label">تحلیل داده و پیش‌بینی</div><div class="bar-track"><span style="--w:86%"></span></div></div>
-        <div class="about-bar"><div class="bar-label">استقرار امن و مقیاس‌پذیر</div><div class="bar-track"><span style="--w:90%"></span></div></div>
-        <p class="about-note">PyTorch · TensorFlow · Python · FastAPI · Next.js · PostgreSQL · Docker</p>
+        <div class="mission-card">
+          <div class="mission-icon">🔒</div>
+          <h3>امنیت داده</h3>
+          <p>تمام راهکارها می‌توانند روی سرور خود کلینیک اجرا شوند. داده병ی بیرون نمی‌رود.</p>
+        </div>
+        <div class="mission-card">
+          <div class="mission-icon">🤝</div>
+          <h3>همراهی مداوم</h3>
+          <p>بعد از تحویل هم کنار کلینیک هستیم. پایش، بهبود مدل و پشتیبانی ادامه دارد.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section alt">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="kicker">روش کار</p>
-        <h2>مسیر همکاری، <span class="grad">ساده و شفاف</span></h2>
+  <!-- Technology Stack -->
+  <section class="section alt" id="tech">
+    <div class="wrap reveal">
+      <div class="section-head center">
+        <p class="kicker">فناوری ما</p>
+        <h2>بعدی‌تر از <span class="grad-hot">معمولی</span></h2>
       </div>
-      <div class="process">
-        <div class="step reveal"><span class="step-num">۱</span><h3>کشف مسئله</h3><p>جلسه رایگان می‌گذاریم و مسئله واقعی کسب‌وکار را دقیق مشخص می‌کنیم.</p></div>
-        <div class="step reveal"><span class="step-num">۲</span><h3>نمونه اولیه</h3><p>یک نسخه کارا می‌سازیم تا ارزش راهکار را سریع ببینید.</p></div>
-        <div class="step reveal"><span class="step-num">۳</span><h3>استقرار</h3><p>سیستم را روی زیرساخت شما اجرا و به فرایندها وصل می‌کنیم.</p></div>
-        <div class="step reveal"><span class="step-num">۴</span><h3>رشد و بهبود</h3><p>مدل را پایش و بهبود می‌دهیم تا نتیجه پایدار بماند.</p></div>
+      <div class="tech-grid">
+        <div class="tech-chip">PyTorch</div>
+        <div class="tech-chip">TensorFlow</div>
+        <div class="tech-chip">OpenCV</div>
+        <div class="tech-chip">Node.js</div>
+        <div class="tech-chip">PostgreSQL</div>
+        <div class="tech-chip">Docker</div>
+        <div class="tech-chip">Kubernetes</div>
+        <div class="tech-chip">Vercel</div>
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap">
-      <div class="cta-band reveal">
-        <p class="kicker" style="justify-content:center">با هم بسازیم</p>
-        <h2>اگر دنبال یک تیم AI جدی هستید، <span class="grad">اینجاییم</span></h2>
-        <p class="big">یک گفت‌وگوی کوتاه می‌تواند شروع یک تحول بزرگ باشد.</p>
-        <a class="btn" href="contact.html">تماس با آریا</a>
+  <!-- Team -->
+  <section class="section" id="team">
+    <div class="wrap reveal">
+      <div class="section-head center">
+        <p class="kicker">تیم ما</p>
+        <h2>مهندسان هوش مصنوعی، <span class="grad-hot">متخصص کلینیک</span></h2>
+      </div>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-avatar">A</div>
+          <h3>آریا fluent</h3>
+          <p>بنیان‌گذار و مهندس AI Principal</p>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">D</div>
+          <h3>دکتر parisa</h3>
+          <p>متخصص پوست و cilt</p>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">H</div>
+          <h3>مهندس reza</h3>
+          <p>مهندس backsند و Security</p>
+        </div>
       </div>
     </div>
   </section>
+
+  <!-- CTA -->
+  <section class="section cta-section reveal">
+    <div class="wrap cta">
+      <div class="cta-copy">
+        <h2>آیا کلینیک شما آماده‌ای برای AI است؟</h2>
+        <p>بوک کنید مشاوره رایگان و بگذارید تیم ما یک نمونه اولیه stuntی برای کلینیک شما طراحی کند.</p>
+      </div>
+      <a class="btn btn-large" href="contact.html">بوک کردن مشاوره رایگان</a>
+    </div>
+  </section>
+
 </main>
+
 <footer class="footer">
   <div class="wrap footer-grid">
-    <div><div class="brand" style="margin-bottom:6px"><img class="brand-logo" src="logo.svg" alt="لوگوی آریا" width="40" height="40"><span class="brand-name"><b>گروه توسعه آریا</b>AI for Business</span></div><p>ساخت سیستم‌های هوش مصنوعی برای کسب‌وکارهایی که می‌خواهند جلوتر باشند.</p></div>
-    <nav class="footer-nav" aria-label="پیوندها"><a href="index.html">خانه</a><a href="services.html">خدمات</a><a href="projects.html">نمونه کارها</a><a href="about.html">درباره ما</a><a href="contact.html">تماس</a></nav>
-    <span class="footer-copy">© ۱۴۰۵ گروه توسعه آریا</span>
+    <div class="footer-brand">
+      <img src="logo.svg" alt="لوگوی آریا" width="40" height="40">
+      <div><b>گروه توسعه آریا</b><br><span style="color:#9fb0cc">هوش مصنوعی برای کلینیک‌های پوست، مو و دندان</span></div>
+    </div>
+    <div class="footer-links">
+      <div><h4>سرویس‌ها</h4><a href="services.html">پوست و cilt</a><a href="services.html">بازسازی Mo</a><a href="services.html">دندانی ishanند</a></div>
+      <div><h4>شرکت</h4><a href="index.html">خانه</a><a href="case-studies.html">کیس‌های stuntی</a><a href="contact.html">تماس</a></div>
+    </div>
+    <div class="footer-contact">
+      <h4>تماس با ما</h4>
+      <p>hello@ariadevgroup.ir</p>
+      <p>tehran, iran</p>
+    </div>
+    <div class="footer-note">کلیه حقوق محفوظ است برای گروه توسعه آریا.</div>
   </div>
 </footer>
+
 <script src="script.js"></script>
 </body>
 </html>

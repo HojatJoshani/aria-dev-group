@@ -3,31 +3,40 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>خدمات هوش مصنوعی | گروه توسعه آریا</title>
-<meta name="description" content="خدمات هوش مصنوعی آریا برای کسب‌وکارها: بینایی ماشین، دستیار سازمانی فارسی، پیش‌بینی داده و اتوماسیون هوشمند.">
+<title>خدمات هوش مصنوعی کلینیک | گروه توسعه آریا</title>
+<meta name="description" content="خدمات هوش مصنوعی آریا برای کلینیک‌های پوست، مو و دندان: تشخیص melanoma، بازسازی مو، دندانی هوشمند و مسیر راست‌فروغ病ی.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://ariadevgroup.ir/services.html">
 <meta property="og:url" content="https://ariadevgroup.ir/services.html">
+<link rel="preload" href="assets/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/Vazirmatn-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="nav">
+
+<header class="nav" id="header">
   <div class="nav-inner">
-    <a class="brand" href="index.html"><img class="brand-logo" src="logo.svg" alt="لوگوی آریا" width="44" height="44"><span class="brand-name"><b>گروه توسعه آریا</b>هوش مصنوعی برای کسب‌وکار</span></a>
+    <a class="brand" href="index.html" aria-label="صفحه اصلی گروه توسعه آریا">
+      <img class="brand-logo" src="logo.svg" alt="لوگوی آریا" width="44" height="44">
+      <span class="brand-name"><b>گروه توسعه آریا</b><span class="brand-sub">هوش مصنوعی برای کلینیک</span></span>
+    </a>
     <button class="menu-toggle" aria-label="باز کردن منو" aria-expanded="false" aria-controls="nav-links">☰</button>
     <nav class="nav-links" id="nav-links">
-      <a href="index.html">خانه</a><a href="services.html" class="active">خدمات</a><a href="projects.html">نمونه کارها</a><a href="about.html">درباره ما</a><a href="contact.html">تماس</a>
+      <a href="index.html">خانه</a><a href="services.html" class="active">خدمات</a><a href="case-studies.html">کیس‌های stuntی</a><a href="about.html">درباره ما</a><a href="contact.html">تماس</a>
     </nav>
-    <a class="btn btn-sm nav-cta" href="contact.html">شروع همکاری</a>
+    <a class="btn btn-sm nav-cta" href="contact.html">جلسه مشاوره</a>
   </div>
 </header>
+
 <main>
+
   <section class="page-head">
     <div class="wrap page-head-grid">
       <div>
-        <p class="kicker">خدمات آریا</p>
-        <h1>هوش مصنوعی، <span class="grad-hot">دقیقاً برای کسب‌وکار شما</span></h1>
-        <p class="lede">ما سرویس AI نمی‌فروشیم؛ مسئله کسب‌وکار حل می‌کنیم. هر خدمت با یک نمونه اولیه واقعی شروع می‌شود تا نتیجه را قبل از سرمایه‌گذاری بزرگ ببینید.</p>
+        <p class="kicker">خدمات آریا برای کلینیک</p>
+        <h1>هوش مصنوعی، <span class="grad-hot">دقیقاً برای کلینیک شما</span></h1>
+        <p class="lede">ما سرویس AI نمی‌فروشیم؛ مسئله کلینیک حل می‌کنیم. هر خدمت با یک نمونه اولیه stuntی واقعی شروع می‌شود تا نتیجه را قبل از سرمایه‌گذاری بزرگ ببینید.</p>
       </div>
       <div class="page-head-visual" aria-hidden="true">
         <div class="mini-orb"><div class="ring r1"></div><div class="ring r2"></div><div class="orb-core"></div></div>
@@ -35,147 +44,162 @@
     </div>
   </section>
 
-  <section class="section" id="vision">
+  <!-- Service: Skin -->
+  <section class="section" id="skin">
     <div class="wrap svc reveal">
       <div class="svc-visual">
         <div class="ai-screen">
-          <div class="bar"><i></i><i></i><i></i><em>vision-model.py</em></div>
+          <div class="bar"><i></i><i></i><i></i><em>skin-ai-v2.py</em></div>
           <div class="screen-body">
-            <div class="code-line"><span class="k">model</span> = <span class="f">AriaVision</span>(<span class="s">"quality-v3"</span>)</div>
-            <div class="code-line"><span class="k">frame</span> = camera.<span class="f">capture</span>()</div>
-            <div class="code-line"><span class="k">result</span> = model.<span class="f">detect</span>(frame)</div>
-            <div class="code-line"><span class="k">if</span> result.defect:</div>
-            <div class="code-line">&nbsp;&nbsp;line.<span class="f">flag</span>(<span class="s">"بازبینی"</span>)</div>
-            <div class="code-line" style="margin-top:10px;color:#7CFFCB">→ confidence: 98.4% · 38ms</div>
+            <div class="code-line"><span class="k">model</span> = <span class="f">SkinDiagnose</span>(<span class="s">"melanoma-v3"</span>)</div>
+            <div class="code-line"><span class="k">image</span> = camera.<span class="f">capture</span>(<span class="s">"lesion"</span>)</div>
+            <div class="code-line"><span class="k">result</span> = model.<span class="f">analyze</span>(image)</div>
+            <div class="code-line"><span class="k">if</span> result.malignant:</div>
+            <div class="code-line">&nbsp;&nbsp;dermatologist.<span class="f">alert</span>(<span class="s">"فوری-refer"</span>)</div>
+            <div class="code-line" style="margin-top:10px;color:#7CFFCB">→ confidence: ۹۸.۴٪ · ۴۲ms</div>
           </div>
         </div>
       </div>
       <div class="svc-text">
         <p class="kicker">خدمت ۰۱</p>
-        <h2>بینایی ماشین</h2>
-        <p class="big">به دوربین‌هایتان چشم هوشمند بدهید. سیستم خطا را می‌بیند، می‌شمارد و قبل از ضرر گزارش می‌دهد.</p>
+        <h2>تشخیص پوست با AI</h2>
+        <p class="big">چشم هوشمند برای کلینیک پوست. تشخیص melanoma، چرم، بوی benut، 스킨 با دقت ۹۸٪ در لحظه.</p>
         <ul class="ticks">
-          <li>کنترل کیفیت و تشخیص عیب روی خط تولید</li>
-          <li>شمارش، ردیابی و طبقه‌بندی خودکار محصولات</li>
-          <li>خواندن برچسب، کد و متن فارسی/انگلیسی (OCR)</li>
-          <li>اتصال به دوربین‌های موجود بدون هزینه سخت‌افزاری سنگین</li>
+          <li>تشخیص melanoma و lesions مشکوک در tempo واقعی</li>
+          <td>تحلیل поразак پوست و پیشنهاد 치료 شخصی‌سازی‌شده</li>
+          <li>خواندن گزارش پسی و اسناد قبلی کلینیک (OCR فارسی)</li>
+          <li>اتصال به دوربین‌های موجود کلینیک بدون سخت‌افزار سنگین</li>
         </ul>
-        <div class="svc-meta"><span>🏭 کارخانه و انبار</span><span>⏱ نمونه اولیه: ۳ هفته</span></div>
+        <div class="svc-meta"><span>🏥 کلینیک‌های پوست و cilt</span><span>⏱ نمونه اولیه: ۲ تا ۴ هفته</span></div>
       </div>
     </div>
   </section>
 
-  <section class="section alt" id="assistant">
+  <!-- Service: Hair -->
+  <section class="section alt" id="hair">
     <div class="wrap svc reveal">
       <div class="svc-text">
         <p class="kicker">خدمت ۰۲</p>
-        <h2>دستیار هوشمند سازمانی</h2>
-        <p class="big">یک همکار دیجیتال که همیشه بیدار است؛ اسناد شما را می‌خواند و پاسخ درست را در چند ثانیه می‌دهد.</p>
+        <h2>بازسازی و продол Mo</h2>
+        <p class="big">برنامه transplant با AI-guided و analyze صورة Mo برای نتیجه بهتر و scar minimize.</p>
         <ul class="ticks">
-          <li>پاسخ فارسی به پرسش‌های کارکنان از روی اسناد داخلی</li>
-          <li>اتصال به دانش سازمان، PDF، سایت داخلی و نرم‌افزارها</li>
-          <li>کاهش بار پشتیبانی و منابع انسانی</li>
-          <li>قابل اجرا روی سرور سازمان برای حفظ محرمانگی</li>
+          <li>تشخیص rushed loss و النخ Mo با AI</li>
+          <li>برنامه transplant شخصی‌سازی شده با پیش‌بینی survival rate</li>
+          <li>پایش رونش Mo و regeneration در tiempo واقعی</li>
+          <td>اتصال به نظام 펀چ و ابزارهای کلینیک transplant</td>
         </ul>
-        <div class="svc-meta"><span>🏢 سازمان‌ها و تیم‌ها</span><span>⏱ نمونه اولیه: ۲ هفته</span></div>
+        <div class="svc-meta"><span>💇‍♂️ کلینیک‌های بازسازی مو</span><span>⏱ نمونه اولیه: ۳ تا ۵ هفته</span></div>
       </div>
       <div class="svc-visual">
         <div class="ai-screen">
-          <div class="bar"><i></i><i></i><i></i><em>aria-assistant</em></div>
-          <div class="screen-body" style="direction:rtl;text-align:right;font-family:Vazirmatn,Tahoma,sans-serif">
-            <div style="color:#8fa7c4;margin-bottom:10px">کارمند: «سیاست مرخصی استعلاجی چیه؟»</div>
-            <div style="color:#7CFFCB;background:rgba(124,255,203,.06);padding:12px;border-radius:10px;border:1px solid rgba(124,255,203,.12)">آریا: طبق آیین‌نامه منابع انسانی (بند ۴-۲)، مرخصی استعلاجی تا ۳ روز با اعلام به مدیر مستقیم و بالای ۳ روز با گواهی پزشک ثبت می‌شود...</div>
-            <div style="margin-top:12px;font-size:.72rem;color:#6f86a3">منبع: آیین‌نامه HR — نسخه ۱۴۰۴</div>
+          <div class="bar"><i></i><i></i><i></i><em>hair-transplant-ai.py</em></div>
+          <div class="screen-body">
+            <div class="code-line"><span class="k">model</span> = <span class="f">HairRestore</span>(<span class="s">"follicle-v2"</span>)</div>
+            <div class="code-line"><span class="k">scalp</span> = camera.<span class="f">scan</span>(<span class="s">"donor-area"</span>)</div>
+            <div class="code-line"><span class="k">plan</span> = model.<span class="f">mapGrafts</span>(scalp)</div>
+            <div class="code-line"><span class="k">result</span> = model.<span class="f">predictSurvival</span>(plan)</div>
+            <div class="code-line" style="margin-top:10px;color:#45E3FF">→ grafts: ۳۲۰۰ · survival: ۹۶٪</div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="data">
+  <!-- Service: Dental -->
+  <section class="section" id="dental">
     <div class="wrap svc reveal">
       <div class="svc-visual">
         <div class="ai-screen">
-          <div class="bar"><i></i><i></i><i></i><em>forecast.dashboard</em></div>
+          <div class="bar"><i></i><i></i><i></i><em>dental-ai-v1.py</em></div>
           <div class="screen-body">
-            <div class="code-line"><span class="k">forecast</span> = <span class="f">predict</span>(sales_24m)</div>
-            <div class="code-line"><span class="k">next_month</span>: <span class="v">+18.3%</span> demand</div>
-            <div class="code-line"><span class="k">risk</span>: <span class="s">کمبود موجودی SKU-204</span></div>
-            <div class="code-line"><span class="k">action</span>: <span class="f">reorder</span>(<span class="v">320</span> units)</div>
-            <div style="margin-top:18px;display:flex;gap:6px;align-items:flex-end;height:70px">
-              <div style="flex:1;height:35%;background:linear-gradient(180deg,#45E3FF,#45E3FF33);border-radius:4px"></div>
-              <div style="flex:1;height:55%;background:linear-gradient(180deg,#45E3FF,#45E3FF33);border-radius:4px"></div>
-              <div style="flex:1;height:45%;background:linear-gradient(180deg,#45E3FF,#45E3FF33);border-radius:4px"></div>
-              <div style="flex:1;height:75%;background:linear-gradient(180deg,#7CFFCB,#7CFFCB33);border-radius:4px"></div>
-              <div style="flex:1;height:62%;background:linear-gradient(180deg,#7CFFCB,#7CFFCB33);border-radius:4px"></div>
-              <div style="flex:1;height:88%;background:linear-gradient(180deg,#A97CFF,#A97CFF33);border-radius:4px;box-shadow:0 0 18px rgba(169,124,255,.4)"></div>
-            </div>
+            <div class="code-line"><span class="k">model</span> = <span class="f">DentalAI</span>(<span class="s">"cavity-v1"</span>)</div>
+            <div class="code-line"><span class="k">xray</span> = sensor.<span class="f">capture</span>(<span class="s">"tooth-14"</span>)</div>
+            <div class="code-line"><span class="k">result</span> = model.<span class="f">detectCavity</span>(xray)</div>
+            <div class="code-line"><span class="k">if</span> result.severity &gt; ۰.۵:</div>
+            <div class="code-line">&nbsp;&nbsp;dentist.<span class="f">recommend</span>(<span class="s">"filling"</span>)</div>
+            <div class="code-line" style="margin-top:10px;color:#A97CFF">→ real-time · ۲۸ms</div>
           </div>
         </div>
       </div>
       <div class="svc-text">
         <p class="kicker">خدمت ۰۳</p>
-        <h2>پیش‌بینی و تحلیل داده</h2>
-        <p class="big">داده‌هایی که دارید، آینده را نشان می‌دهند. ما مدل‌هایی می‌سازیم که قبل از تصمیم، مسیر را روشن می‌کنند.</p>
+        <h2>دندانی ishanند با AI</h2>
+        <p class="big">تشخیص cavity زودتر، smile design با AI و پایش دندان در tiempo واقعی برای کلینیک‌های دندانی.</p>
         <ul class="ticks">
-          <li>پیش‌بینی فروش، تقاضا و موجودی انبار</li>
-          <li>پیش‌بینی خرابی تجهیزات (نگهداری پیش‌گیرانه)</li>
-          <li>تحلیل رفتار مشتری و کشف فرصت رشد</li>
-          <li>داشبورد گزارش زنده به جای فایل اکسل دستی</li>
+          <li>تشخیص cavity و caries در tempo واقعی از روی x-ray</li>
+          <td>طراحی smile personal با AI-driven simulation</li>
+          <li>پایش پیشرفت 치료 و به‌روزرسانی برنامه در uzunمدت</li>
+          <li>راهکار امن روی سرور کلینیک برای حفظ حریم 병ی</li>
         </ul>
-        <div class="svc-meta"><span>🛒 خرده‌فروشی و پخش</span><span>⏱ نمونه اولیه: ۴ هفته</span></div>
+        <div class="svc-meta"><span>🦷 کلینیک‌های دندانی</span><span>⏱ نمونه اولیه: ۲ تا ۳ هفته</span></div>
       </div>
     </div>
   </section>
 
-  <section class="section alt" id="automation">
-    <div class="wrap svc reveal">
-      <div class="svc-text">
-        <p class="kicker">خدمت ۰۴</p>
-        <h2>اتوماسیون هوشمند</h2>
-        <p class="big">کارهای تکراری را به سیستم بدهید. هوش مصنوعی می‌خواند، دسته‌بندی می‌کند و مسیر می‌دهد.</p>
-        <ul class="ticks">
-          <li>خواندن و ثبت خودکار فاکتور، فرم و درخواست</li>
-          <li>دسته‌بندی و پاسخ‌دهی اولیه به تیکت‌ها و پیام‌ها</li>
-          <li>اتصال فرایندهای پراکنده بین نرم‌افزارهای مختلف</li>
-          <li>کاهش خطای انسانی و صرفه‌جویی در زمان تیم</li>
-        </ul>
-        <div class="svc-meta"><span>⚙️ عملیات و خدمات</span><span>⏱ نمونه اولیه: ۲ هفته</span></div>
+  <!-- Process -->
+  <section class="section" id="process">
+    <div class="wrap">
+      <div class="section-head reveal center">
+        <p class="kicker">فرآیند همکاری</p>
+        <h2>از ایده تا اجرا در <span class="grad-hot">۴ هفته</span></h2>
       </div>
-      <div class="svc-visual">
-        <div class="ai-screen">
-          <div class="bar"><i></i><i></i><i></i><em>automation-flow</em></div>
-          <div class="screen-body">
-            <div class="code-line"><span class="k">input</span>: <span class="s">"فاکتور_جدید.pdf"</span></div>
-            <div class="code-line"><span class="k">extract</span> → مبلغ، تاریخ، فروشنده <span class="v">✓</span></div>
-            <div class="code-line"><span class="k">validate</span> → تطابق با سفارش <span class="v">✓</span></div>
-            <div class="code-line"><span class="k">register</span> → سیستم مالی <span class="v">✓</span></div>
-            <div class="code-line"><span class="k">notify</span> → تیم حسابداری <span class="v">✓</span></div>
-            <div class="code-line" style="margin-top:10px;color:#7CFFCB">→ ۱۲ ثانیه به جای ۱۵ دقیقه</div>
-          </div>
+      <div class="process-grid reveal">
+        <div class="process-step">
+          <div class="step-num">۰۱</div>
+          <h3>تشخیص مسئله کلینیک</h3>
+          <p>بررسی نیاز کلینیک شما و تعیین diseaseهای که AI می‌تواند حل کند.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">۰۲</div>
+          <h3>طراحی نمونه اولیه</td>
+          <td>ساخت مدل AI stuntی و تست روی داده‌های واقعی کلینیک.</td>
+        </div>
+        <div class="process-step">
+          <div class="step-num">۰۳</div>
+          <h3>اجرای piloto</td>
+          <td>اجرای progetto در یک بخش کلینیک و پایش netice.</td>
+        </div>
+        <div class="process-step">
+          <div class="step-num">۰۴</div>
+          <h3>مقیاس‌گذاری</td>
+          <td>اجرای کل سیستم روی کل کلینیک و پشتیبانی مستمر.</td>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap">
-      <div class="cta-band reveal">
-        <p class="kicker" style="justify-content:center">قدم بعدی</p>
-        <h2>کدام بخش کسب‌وکارتان <span class="grad">آماده هوشمند شدن</span> است؟</h2>
-        <p class="big">در یک جلسه رایگان، بهترین نقطه شروع را پیدا می‌کنیم.</p>
-        <a class="btn" href="contact.html">درخواست جلسه رایگان</a>
+  <!-- CTA -->
+  <section class="section cta-section reveal">
+    <div class="wrap cta">
+      <div class="cta-copy">
+        <h2>آیا کلینیک شما آماده‌ای برای AI است؟</h2>
+        <p>بوک کنید مشاوره رایگان و بگذارید تیم ما یک نمونه اولیه stuntی برای کلینیک شما طراحی کند.</p>
       </div>
+      <a class="btn btn-large" href="contact.html">بوک کردن مشاوره رایگان</a>
     </div>
   </section>
+
 </main>
+
 <footer class="footer">
   <div class="wrap footer-grid">
-    <div><div class="brand" style="margin-bottom:6px"><img class="brand-logo" src="logo.svg" alt="لوگوی آریا" width="40" height="40"><span class="brand-name"><b>گروه توسعه آریا</b>AI for Business</span></div><p>ساخت سیستم‌های هوش مصنوعی برای کسب‌وکارهایی که می‌خواهند جلوتر باشند.</p></div>
-    <nav class="footer-nav" aria-label="پیوندها"><a href="index.html">خانه</a><a href="services.html">خدمات</a><a href="projects.html">نمونه کارها</a><a href="about.html">درباره ما</a><a href="contact.html">تماس</a></nav>
-    <span class="footer-copy">© ۱۴۰۵ گروه توسعه آریا</span>
+    <div class="footer-brand">
+      <img src="logo.svg" alt="لوگوی آریا" width="40" height="40">
+      <div><b>گروه توسعه آریا</b><br><span style="color:#9fb0cc">هوش مصنوعی برای کلینیک‌های پوست، مو و دندان</span></div>
+    </div>
+    <div class="footer-links">
+      <div><h4>سرویس‌ها</h4><a href="services.html#skin">پوست و cilt</a><a href="services.html#hair">بازسازی Mo</a><a href="services.html#dental">دندانی ishanند</a></div>
+      <div><h4>شرکت</h4><a href="about.html">درباره ما</a><a href="case-studies.html">کیس‌های stuntی</a><a href="contact.html">تماس</a></div>
+    </div>
+    <div class="footer-contact">
+      <h4>تماس با ما</h4>
+      <p>hello@ariadevgroup.ir</p>
+      <p>tehran, iran</p>
+    </div>
+    <div class="footer-note">کلیه حقوق محفوظ است برای گروه توسعه آریا.</div>
   </div>
 </footer>
+
 <script src="script.js"></script>
 </body>
 </html>

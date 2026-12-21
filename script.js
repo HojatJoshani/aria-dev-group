@@ -14,7 +14,7 @@
   }));
 })();
 
-// Neural / AI particle canvas
+// Neural / AI particle canvas on hero
 (function () {
   const canvas = document.getElementById('net');
   if (!canvas) return;
@@ -27,14 +27,14 @@
     const dpr = Math.min(devicePixelRatio || 1, 2);
     w = canvas.width = Math.floor(canvas.offsetWidth * dpr);
     h = canvas.height = Math.floor(canvas.offsetHeight * dpr);
-    const n = Math.min(90, Math.floor((w * h) / 22000));
+    const n = Math.min(100, Math.floor((w * h) / 24000));
     pts = Array.from({ length: n }, (_, i) => ({
       x: Math.random() * w,
       y: Math.random() * h,
-      vx: (Math.random() - .5) * .35,
-      vy: (Math.random() - .5) * .35,
+      vx: (Math.random() - .5) * .4,
+      vy: (Math.random() - .5) * .4,
       c: colors[i % colors.length],
-      r: (Math.random() * 1.6 + 1)
+      r: (Math.random() * 1.8 + 1)
     }));
   }
 
@@ -42,10 +42,10 @@
     t += 0.008;
     ctx.clearRect(0, 0, w, h);
     const dpr = Math.min(devicePixelRatio || 1, 2);
-    const R = 155 * dpr;
+    const R = 150 * dpr;
     for (const p of pts) {
-      p.x += p.vx + Math.sin(t + p.y * 0.002) * 0.08;
-      p.y += p.vy + Math.cos(t + p.x * 0.002) * 0.08;
+      p.x += p.vx + Math.sin(t + p.y * 0.002) * 0.1;
+      p.y += p.vy + Math.cos(t + p.x * 0.002) * 0.1;
       if (p.x < -20) p.x = w + 20;
       if (p.x > w + 20) p.x = -20;
       if (p.y < -20) p.y = h + 20;
@@ -56,9 +56,9 @@
         const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y;
         const d = Math.hypot(dx, dy);
         if (d < R) {
-          const a = (1 - d / R) * 0.22;
+          const a = (1 - d / R) * 0.2;
           ctx.strokeStyle = `rgba(${pts[i].c},${a})`;
-          ctx.lineWidth = dpr * 0.7;
+          ctx.lineWidth = dpr * 0.6;
           ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y); ctx.stroke();
         }
       }
@@ -78,77 +78,91 @@
   const els = document.querySelectorAll('[data-count]');
   if (!els.length) return;
   if (!('IntersectionObserver' in window)) { els.forEach(e => e.textContent = fa(e.dataset.count)); return; }
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(en => {
-      if (!en.isIntersecting) return;
-      io.unobserve(en.target);
-      const target = +en.target.dataset.count, t0 = performance.now(), dur = 1500;
-      (function step(t) {
-        const k = Math.min(1, (t - t0) / dur), eased = 1 - Math.pow(1 - k, 3);
-        en.target.textContent = fa(Math.round(target * eased));
-        if (k < 1) requestAnimationFrame(step);
-      })(t0);
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        el.textContent = fa(el.dataset.count);
+        obs.unobserve(el);
+      }
     });
-  }, { threshold: .4 });
-  els.forEach(e => io.observe(e));
+  }, { threshold: 0.5 });
+  els.forEach(e => obs.observe(e));
 })();
 
 // Reveal on scroll
 (function () {
-  const items = document.querySelectorAll('.reveal');
-  if (!items.length) return;
-  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    items.forEach(i => i.classList.add('visible')); return;
+  if (!('IntersectionObserver' in window)) {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+    return;
   }
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('visible'); io.unobserve(en.target); } });
-  }, { threshold: .12 });
-  items.forEach(i => io.observe(i));
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 })();
 
-// Contact form: real POST to /api/contact (Resend)
+// Header blur on scroll
 (function () {
-  const form = document.getElementById('contact-form');
+  const header = document.getElementById('header');
+  if (!header) return;
+  addEventListener('scroll', () => {
+    if (window.scrollY > 20) {
+      header.style.background = 'rgba(3,5,10,.85)';
+    } else {
+      header.style.background = 'rgba(3,5,10,.6)';
+    }
+  });
+})();
+
+// Contact form handler
+(function () {
+  const form = document.getElementById('contactForm');
+  const note = document.getElementById('formNote');
+  const btn = document.getElementById('submitBtn');
   if (!form) return;
-  const status = form.querySelector('.form-status');
-  const btn = form.querySelector('button[type="submit"]');
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const fd = new FormData(form);
-    const payload = {
-      name: (fd.get('name') || '').toString().trim(),
-      org: (fd.get('org') || '').toString().trim(),
-      contact: (fd.get('contact') || '').toString().trim(),
-      message: (fd.get('message') || '').toString().trim(),
-    };
+    note.textContent = '';
+    btn.disabled = true;
+    btn.textContent = 'ارسال در حال انجام…';
 
-    if (btn) { btn.disabled = true; btn.textContent = 'در حال ارسال...'; }
-    if (status) { status.className = 'form-status'; status.textContent = ''; }
+    const formData = new FormData(form);
+    const body = Object.fromEntries(formData.entries());
 
     try {
-      const r = await fetch('/api/contact', {
+      const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
+        body: JSON.stringify(body),
       });
-      const data = await r.json().catch(() => ({}));
-      if (r.ok && data.ok) {
-        if (status) { status.className = 'form-status ok'; status.textContent = 'پیام شما ارسال شد. تا یک روز کاری با شما تماس می‌گیریم.'; }
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.ok) {
+        note.innerHTML = 'پیام شما با موفقیت ارسال شد. در ۱ تا ۲ روز کاری پاسخ می‌دهیم.';
+        note.style.color = '#7CFFCB';
         form.reset();
+      } else if (data.error === 'email_not_configured') {
+        // Fallback: open mailto
+        note.innerHTML = 'پരConfiguration ایمیل فعلاً فعال نیست. می‌توانید مستقیماً ایمیل بزنید.';
+        note.style.color = '#ff7ad9';
+        const mailto = `mailto:hello@ariadevgroup.ir?subject=پیام از سایت آریا&body=نام: ${body.name}%0Aراه تماس: ${body.contact}%0Aپیام: ${body.message}`;
+        setTimeout(() => { location.href = mailto; }, 800);
       } else {
-        throw new Error(data.error || 'send_failed');
+        note.innerHTML = 'خطا در ارسال. لطفاً دوباره تلاش کنید.';
+        note.style.color = '#ff7ad9';
       }
     } catch (err) {
-      // fallback to mailto if API not configured
-      const subject = encodeURIComponent('درخواست جلسه - گروه توسعه آریا');
-      const body = encodeURIComponent(`نام: ${payload.name}\nسازمان: ${payload.org || '-'}\nراه تماس: ${payload.contact}\n\nپیام:\n${payload.message || '-'}`);
-      if (status) {
-        status.className = 'form-status err';
-        status.innerHTML = 'ارسال خودکار در دسترس نبود. <a href="mailto:hello@ariadevgroup.ir?subject=' + subject + '&body=' + body + '" style="color:#7CFFCB">ارسال از طریق ایمیل</a>';
-      }
+      note.innerHTML = 'خطا در اتصال به سرور. لطفاً دوباره تلاش کنید.';
+      note.style.color = '#ff7ad9';
     } finally {
-      if (btn) { btn.disabled = false; btn.textContent = 'ارسال پیام'; }
+      btn.disabled = false;
+      btn.textContent = 'ارسال پیام';
     }
   });
 })();

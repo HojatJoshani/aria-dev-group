@@ -27,7 +27,7 @@
     const dpr = Math.min(devicePixelRatio || 1, 2);
     w = canvas.width = Math.floor(canvas.offsetWidth * dpr);
     h = canvas.height = Math.floor(canvas.offsetHeight * dpr);
-    const n = Math.min(100, Math.floor((w * h) / 24000));
+    const n = Math.min(110, Math.floor((w * h) / 22000));
     pts = Array.from({ length: n }, (_, i) => ({
       x: Math.random() * w,
       y: Math.random() * h,
@@ -42,7 +42,7 @@
     t += 0.008;
     ctx.clearRect(0, 0, w, h);
     const dpr = Math.min(devicePixelRatio || 1, 2);
-    const R = 150 * dpr;
+    const R = 170 * dpr;
     for (const p of pts) {
       p.x += p.vx + Math.sin(t + p.y * 0.002) * 0.1;
       p.y += p.vy + Math.cos(t + p.x * 0.002) * 0.1;
@@ -83,7 +83,7 @@
       if (entry.isIntersecting) {
         const el = entry.target;
         el.textContent = fa(el.dataset.count);
-        obs.unobserve(el);
+        obs.unobserve(entry.target);
       }
     });
   }, { threshold: 0.5 });
@@ -107,40 +107,34 @@
   document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 })();
 
-// Header blur on scroll
+// Header background on scroll
 (function () {
   const header = document.getElementById('header');
   if (!header) return;
   addEventListener('scroll', () => {
-    if (window.scrollY > 20) {
-      header.style.background = 'rgba(3,5,10,.85)';
-    } else {
-      header.style.background = 'rgba(3,5,10,.6)';
-    }
+    if (window.scrollY > 20) header.style.background = 'rgba(3,5,10,.85)';
+    else header.style.background = 'rgba(3,5,10,.6)';
   });
 })();
 
 // Contact form handler
 (function () {
   const form = document.getElementById('contactForm');
+  if (!form) return;
   const note = document.getElementById('formNote');
   const btn = document.getElementById('submitBtn');
-  if (!form) return;
-
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     note.textContent = '';
     btn.disabled = true;
     btn.textContent = 'ارسال در حال انجام…';
-
     const formData = new FormData(form);
     const body = Object.fromEntries(formData.entries());
-
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
+        body: JSON.stringify(body)
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) {
@@ -148,11 +142,8 @@
         note.style.color = '#7CFFCB';
         form.reset();
       } else if (data.error === 'email_not_configured') {
-        // Fallback: open mailto
-        note.innerHTML = 'پരConfiguration ایمیل فعلاً فعال نیست. می‌توانید مستقیماً ایمیل بزنید.';
+        note.innerHTML = 'ارسال ایمیل از طریق API در حال راه‌اندازی است. می‌توانید مستقیماً ایمیل بزنید.';
         note.style.color = '#ff7ad9';
-        const mailto = `mailto:hello@ariadevgroup.ir?subject=پیام از سایت آریا&body=نام: ${body.name}%0Aراه تماس: ${body.contact}%0Aپیام: ${body.message}`;
-        setTimeout(() => { location.href = mailto; }, 800);
       } else {
         note.innerHTML = 'خطا در ارسال. لطفاً دوباره تلاش کنید.';
         note.style.color = '#ff7ad9';

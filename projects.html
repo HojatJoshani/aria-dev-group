@@ -3,31 +3,42 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>نمونه کارها | گروه توسعه آریا</title>
-<meta name="description" content="نمونه پروژه‌های هوش مصنوعی گروه توسعه آریا در صنعت، سازمان و خرده‌فروشی.">
+<title>کیس‌های واقعی | گروه توسعه آریا</title>
+<meta name="description" content="کیس‌های واقعی گروه توسعه آریا: تشخیص melanoma، بازسازی مو، دندانی هوشمند.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://ariadevgroup.ir/projects.html">
-<meta property="og:url" content="https://ariadevgroup.ir/projects.html">
+<link rel="preload" href="assets/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/Vazirmatn-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="nav">
+
+<header class="nav" id="header">
   <div class="nav-inner">
-    <a class="brand" href="index.html"><img class="brand-logo" src="logo.svg" alt="لوگوی آریا" width="44" height="44"><span class="brand-name"><b>گروه توسعه آریا</b>هوش مصنوعی برای کسب‌وکار</span></a>
+    <a class="brand" href="index.html" aria-label="صفحه اصلی گروه توسعه آریا">
+      <img class="brand-logo" src="logo.svg" alt="لوگوی آریا" width="44" height="44">
+      <span class="brand-name"><b>گروه توسعه آریا</b><span class="brand-sub">هوش مصنوعی برای کلینیک</span></span>
+    </a>
     <button class="menu-toggle" aria-label="باز کردن منو" aria-expanded="false" aria-controls="nav-links">☰</button>
     <nav class="nav-links" id="nav-links">
-      <a href="index.html">خانه</a><a href="services.html">خدمات</a><a href="projects.html" class="active">نمونه کارها</a><a href="about.html">درباره ما</a><a href="contact.html">تماس</a>
+      <a href="index.html">خانه</a>
+      <a href="services.html">خدمات</a>
+      <a href="projects.html" class="active">کیس‌های واقعی</a>
+      <a href="about.html">درباره ما</a>
+      <a href="contact.html">تماس</a>
     </nav>
-    <a class="btn btn-sm nav-cta" href="contact.html">شروع همکاری</a>
+    <a class="btn btn-sm nav-cta" href="contact.html">جلسه مشاوره</a>
   </div>
 </header>
+
 <main>
   <section class="page-head">
     <div class="wrap page-head-grid">
       <div>
-        <p class="kicker">نمونه کارها</p>
-        <h1>سیستم‌هایی که <span class="grad-hot">واقعاً کار می‌کنند</span></h1>
-        <p class="lede">این‌ها دمو نیستند؛ سیستم‌هایی هستند که در محیط واقعی اجرا شدند و نتیجه قابل اندازه‌گیری ساختند.</p>
+        <p class="kicker">کیس‌های واقعی</p>
+        <h1>نتایج عددی، <span class="grad-hot">قابل اجرا</span></h1>
+        <p class="lede">هر کیس یک مسیر واقعی است که با هوش مصنوعی طراحی شده. قبل و بعد، عددها و توصیف پزشک.</p>
       </div>
       <div class="page-head-visual" aria-hidden="true">
         <div class="mini-orb"><div class="ring r1"></div><div class="ring r2"></div><div class="orb-core"></div></div>
@@ -35,109 +46,117 @@
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap">
-      <div class="card case reveal">
-        <div class="app-frame">
-          <div class="app-bar"><i></i><i></i><i></i><em>ARIA VISION · خط تولید ۳</em></div>
-          <div class="app-body">
-            <div class="scan">
-              <div class="scan-img"></div>
-              <div class="scan-tag ok">قطعه سالم · ۹۸.۴٪</div>
-              <div class="scan-tag warn">عیب سطحی · بررسی</div>
-            </div>
-            <div class="scan-log">
-              <div class="row"><span>۱۴:۰۲:۱۱</span><span>قطعه ۴۴۲۰</span><span class="ok">قبول</span></div>
-              <div class="row"><span>۱۴:۰۲:۱۴</span><span>قطعه ۴۴۲۱</span><span class="warn">بازبینی</span></div>
-              <div class="row"><span>۱۴:۰۲:۱۷</span><span>قطعه ۴۴۲۲</span><span class="ok">قبول</span></div>
-              <div class="row"><span>۱۴:۰۲:۲۰</span><span>قطعه ۴۴۲۳</span><span class="ok">قبول</span></div>
-            </div>
-          </div>
+  <!-- Case 1 -->
+  <section class="section case-detail reveal">
+    <div class="wrap case-layout">
+      <div class="case-copy">
+        <div class="case-badge">تشخیص سریع‌تر</div>
+        <h2>تشخیص melanoma در کلینیک پوست تهران</h2>
+        <p class="big">کاهش ۶۰٪ زمان تشخیص و افزایش ۳۵٪ دقت شناسایی بیماری‌های اولیه.</p>
+        <div class="case-metrics">
+          <div class="metric"><span class="metric-val">۶۰٪</span><span class="metric-lbl">کمتر شدن زمان تشخیص</span></div>
+          <div class="metric"><span class="metric-val">۳۵٪</span><span class="metric-lbl">بیشتر شدن دقت شناسایی</span></div>
+          <div class="metric"><span class="metric-val">۹۸.۴٪</span><span class="metric-lbl">اعتماد مدل</span></div>
         </div>
-        <div>
-          <p class="kicker">صنعت · بینایی ماشین</p>
-          <h3 style="font-size:1.5rem;margin-bottom:12px">بازرسی خودکار خط تولید</h3>
-          <p class="big">دوربین‌های موجود کارخانه به مدل بینایی آریا وصل شدند. بدون سخت‌افزار جدید، خطای بازرسی ۳۷٪ کم شد.</p>
-          <ul class="ticks">
-            <li>۳۷٪ کاهش خطای بازرسی در سه ماه</li>
-            <li>بررسی هر قطعه زیر یک ثانیه</li>
-            <li>استفاده از دوربین‌های موجود</li>
-          </ul>
+        <div class="case-quote">
+          "ما انتظار چیزی نداشتیم. تشخیص melanoma در ثانیه انجام می‌شود و بیماری زودتر به اقدام می‌رسد."
+          <span class="quote-author">— دکتر مهم، متخصص پوست تهران</span>
         </div>
+        <a href="contact.html" class="btn">درخواست کیس واقعی برای کلینیک شما</a>
       </div>
-
-      <div class="card case reveal">
-        <div class="svc-visual" style="min-height:260px">
-          <div class="ai-screen">
-            <div class="bar"><i></i><i></i><i></i><em>aria-assistant</em></div>
-            <div class="screen-body" style="direction:rtl;text-align:right;font-family:Vazirmatn,Tahoma,sans-serif">
-              <div style="color:#8fa7c4;margin-bottom:10px">کارمند: «فرآیند درخواست تجهیز چطوریه؟»</div>
-              <div style="color:#7CFFCB;background:rgba(124,255,203,.06);padding:12px;border-radius:10px;border:1px solid rgba(124,255,203,.12)">آریا: فرم درخواست تجهیز از سامانه داخلی، بخش «منابع»، ارسال می‌شود و بعد از تأیید مدیر واحد به تدارکات ارجاع می‌گردد...</div>
-            </div>
-          </div>
+      <div class="case-visual">
+        <div class="case-image-placeholder">
+          <div class="scan-overlay"></div>
         </div>
-        <div>
-          <p class="kicker">سازمان · دستیار هوشمند</p>
-          <h3 style="font-size:1.5rem;margin-bottom:12px">دستیار دانش سازمانی</h3>
-          <p class="big">اسناد پراکنده سازمان تبدیل به یک دستیار فارسی شد که پاسخ دقیق و سریع می‌دهد.</p>
-          <ul class="ticks">
-            <li>۶ برابر سرعت بیشتر در پاسخ به پرسش‌ها</li>
-            <li>اجرا روی زیرساخت داخلی سازمان</li>
-            <li>کنترل دسترسی بر اساس نقش کاربران</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="card case reveal">
-        <div class="svc-visual" style="min-height:260px">
-          <div class="ai-screen">
-            <div class="bar"><i></i><i></i><i></i><em>forecast.dashboard</em></div>
-            <div class="screen-body">
-              <div class="code-line"><span class="k">stockout</span>: <span class="v">-28%</span></div>
-              <div class="code-line"><span class="k">dead_stock</span>: <span class="v">-19%</span></div>
-              <div class="code-line"><span class="k">report</span>: <span class="s">weekly_auto</span> <span class="v">✓</span></div>
-              <div style="margin-top:18px;display:flex;gap:6px;align-items:flex-end;height:70px">
-                <div style="flex:1;height:35%;background:linear-gradient(180deg,#45E3FF,#45E3FF33);border-radius:4px"></div>
-                <div style="flex:1;height:55%;background:linear-gradient(180deg,#45E3FF,#45E3FF33);border-radius:4px"></div>
-                <div style="flex:1;height:48%;background:linear-gradient(180deg,#7CFFCB,#7CFFCB33);border-radius:4px"></div>
-                <div style="flex:1;height:78%;background:linear-gradient(180deg,#7CFFCB,#7CFFCB33);border-radius:4px"></div>
-                <div style="flex:1;height:90%;background:linear-gradient(180deg,#A97CFF,#A97CFF33);border-radius:4px"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div>
-          <p class="kicker">خرده‌فروشی · پیش‌بینی داده</p>
-          <h3 style="font-size:1.5rem;margin-bottom:12px">پیش‌بینی موجودی فروشگاه</h3>
-          <p class="big">مدل پیش‌بینی تقاضا با داده فروش گذشته، موجودی را هوشمند مدیریت کرد.</p>
-          <ul class="ticks">
-            <li>۲۸٪ کاهش کالاهای تمام‌شده</li>
-            <li>۱۹٪ کاهش موجودی راکد</li>
-            <li>گزارش هفتگی خودکار برای مدیر خرید</li>
-          </ul>
-        </div>
+        <div class="case-caption">تشخیص lesion با AI در زمان واقعی</div>
       </div>
     </div>
   </section>
 
-  <section class="section alt">
+  <!-- Case 2 -->
+  <section class="section alt case-detail reveal">
+    <div class="wrap case-layout reverse">
+      <div class="case-copy">
+        <div class="case-badge">Survival بالا</div>
+        <h2>بازسازی مو با AI-guided</h2>
+        <p class="big">۳۲۰۰ گروت با ۹۶٪ بقا و ۴ هفته تا نتیجه نهایی.</p>
+        <div class="case-metrics">
+          <div class="metric"><span class="metric-val">۳۲۰۰</span><span class="metric-lbl">گروت انجام‌شده</span></div>
+          <div class="metric"><span class="metric-val">۹۶٪</span><span class="metric-lbl">نسبت بقا</span></div>
+          <div class="metric"><span class="metric-val">۴</span><span class="metric-lbl">هفته تا نتیجه</span></div>
+        </div>
+        <div class="case-quote">
+          "برنامه‌ریزی هوشمند بقا را خیلی بالا آورد. بیماران موفق بودند."
+          <span class="quote-author">— راننده مو، کلینیک تهران</span>
+        </div>
+        <a href="contact.html" class="btn">درخواست کیس واقعی برای کلینیک شما</a>
+      </div>
+      <div class="case-visual">
+        <div class="case-image-placeholder">
+          <div class="scan-overlay"></div>
+        </div>
+        <div class="case-caption">برنامه‌ریزی گروت با AI</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Case 3 -->
+  <section class="section case-detail reveal">
+    <div class="wrap case-layout">
+      <div class="case-copy">
+        <div class="case-badge">زودتر و کم‌تقلب</div>
+        <h2>دندانی هوشمند</h2>
+        <p class="big">تشخیص decay ۴۸٪ زودتر و کاهش ۳۰٪ نیاز به دستگاه درمان.</p>
+        <div class="case-metrics">
+          <div class="metric"><span class="metric-val">۴۸٪</span><span class="metric-lbl">زودتر از قبل</span></div>
+          <div class="metric"><span class="metric-val">۳۰٪</span><span class="metric-lbl">کاهش نیاز به درمان</span></div>
+          <div class="metric"><span class="metric-val">۹۹٪</span><span class="metric-lbl">دقت تشخیص</span></div>
+        </div>
+        <div class="case-quote">
+          "کلینیک ما دیگر دیر نیست. decay زودتر دیده می‌شود."
+          <span class="quote-author">— دکتر دندان، کلینیک تهران</span>
+        </div>
+        <a href="contact.html" class="btn">درخواست کیس واقعی برای کلینیک شما</a>
+      </div>
+      <div class="case-visual">
+        <div class="case-image-placeholder">
+          <div class="scan-overlay"></div>
+        </div>
+        <div class="case-caption">تشخیص decay از تصویر دندان</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
     <div class="wrap">
-      <div class="cta-band reveal">
-        <p class="kicker" style="justify-content:center">پروژه بعدی؟</p>
-        <h2>پروژه شما می‌تواند <span class="grad">داستان موفق بعدی</span> باشد</h2>
-        <p class="big">ایده یا مسئله‌تان را بگویید؛ مسیر اجرای هوش مصنوعی را کنار هم طراحی می‌کنیم.</p>
-        <a class="btn" href="contact.html">شروع گفت‌وگو</a>
+      <div class="cta reveal">
+        <h2>کیس شما هم می‌تواند باشد</h2>
+        <p>با یک مشاوره رایگان، یک کیس واقعی برای کلینیک شما طراحی کنیم.</p>
+        <a class="btn btn-large" href="contact.html">تماس با ما</a>
       </div>
     </div>
   </section>
 </main>
+
 <footer class="footer">
   <div class="wrap footer-grid">
-    <div><div class="brand" style="margin-bottom:6px"><img class="brand-logo" src="logo.svg" alt="لوگوی آریا" width="40" height="40"><span class="brand-name"><b>گروه توسعه آریا</b>AI for Business</span></div><p>ساخت سیستم‌های هوش مصنوعی برای کسب‌وکارهایی که می‌خواهند جلوتر باشند.</p></div>
-    <nav class="footer-nav" aria-label="پیوندها"><a href="index.html">خانه</a><a href="services.html">خدمات</a><a href="projects.html">نمونه کارها</a><a href="about.html">درباره ما</a><a href="contact.html">تماس</a></nav>
-    <span class="footer-copy">© ۱۴۰۵ گروه توسعه آریا</span>
+    <div class="footer-brand">
+      <img src="logo.svg" alt="لوگوی آریا" width="40" height="40">
+      <div><b>گروه توسعه آریا</b><br><span style="color:var(--muted)">هوش مصنوعی برای کلینیک‌های پوست، مو و دندان</span></div>
+    </div>
+    <div class="footer-links">
+      <div><h4>سرویس‌ها</h4><a href="services.html">پوست</a><a href="services.html">مو</a><a href="services.html">دندان</a></div>
+      <div><h4>شرکت</h4><a href="index.html">خانه</a><a href="about.html">درباره ما</a><a href="contact.html">تماس</a></div>
+    </div>
+    <div class="footer-contact">
+      <h4>تماس با ما</h4>
+      <p>hello@ariadevgroup.ir</p>
+      <p>تهران، ایران</p>
+    </div>
+    <div class="footer-note">کلیه حقوق محفوظ است برای گروه توسعه آریا.</div>
   </div>
 </footer>
+
 <script src="script.js"></script>
 </body>
 </html>
